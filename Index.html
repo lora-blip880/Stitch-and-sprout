@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stitch &amp; Sprout</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #232623;
+      --muted: #5c635c;
+      --accent: #3f624c;
+      --border: #e3ddd3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 1.5rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.02em;
+    }
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 4rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stitch &amp; Sprout</h1>
+    <p class="lead">Handmade goods, thoughtful patterns, and small-batch craft.</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Coming Soon</h2>
+      <p>This repository is live and ready for the first release of Stitch &amp; Sprout.</p>
+      <a class="cta" href="#contact">Stay Updated</a>
+    </section>
+  </main>
+</body>
+</html>
