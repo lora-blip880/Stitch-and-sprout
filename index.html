@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#3f6b4e" />
   <title>Stitch &amp; Sprout</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%233f6b4e'/%3E%3Ccircle cx='96' cy='96' r='54' fill='%23f6f4ee'/%3E%3Cpath d='M68 104c14 18 42 18 56 0' fill='none' stroke='%23d98254' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='76' cy='82' r='8' fill='%23222922'/%3E%3Ccircle cx='116' cy='82' r='8' fill='%23222922'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22Stitch%20%26%20Sprout%22%2C%22short_name%22%3A%22Stitch%26Sprout%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f6f4ee%22%2C%22theme_color%22%3A%22%233f6b4e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%2520192%27%2520rx%3D%2742%27%2520fill%3D%27%25233f6b4e%27%2F%3E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2796%27%2520r%3D%2754%27%2520fill%3D%27%2523f6f4ee%27%2F%3E%253Cpath%2520d%3D%27M68%2520104c14%252018%252042%252018%252056%25200%27%2520fill%3D%27none%27%2520stroke%3D%27%2523d98254%27%2520stroke-width%3D%2712%27%2520stroke-linecap%3D%27round%27%2F%3E%253Ccircle%2520cx%3D%2776%27%2520cy%3D%2782%27%2520r%3D%278%27%2520fill%3D%27%2523222922%27%2F%3E%253Ccircle%2520cx%3D%27116%27%2520cy%3D%2782%27%2520r%3D%278%27%2520fill%3D%27%2523222922%27%2F%3E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D"
+  />
   <style>
     :root {
       --bg: #f6f4ee;
@@ -256,6 +265,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      cursor: pointer;
     }
 
     .critter-icon {
@@ -792,6 +802,18 @@
         document.getElementById("libraryModal").classList.add("open");
       }
 
+      function registerMinimalServiceWorker() {
+        if (!("serviceWorker" in navigator) || typeof Blob === "undefined") return;
+        try {
+          const swCode = "self.addEventListener('fetch', function () {});";
+          const blob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(blob);
+          navigator.serviceWorker.register(swUrl).catch(function () {});
+        } catch (err) {
+          // Ignore browsers that block Blob service workers
+        }
+      }
+
       document.getElementById("plusBtn").addEventListener("click", function () { changeRow(1); });
       document.getElementById("minusBtn").addEventListener("click", function () { changeRow(-1); });
 
@@ -885,6 +907,7 @@
         render();
       });
 
+      registerMinimalServiceWorker();
       render();
     })();
   </script>
