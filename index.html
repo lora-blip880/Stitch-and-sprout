@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3f6b4e" />
   <title>Stitch &amp; Sprout</title>
   <style>
     :root {
@@ -32,7 +33,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 14px 40px;
+      padding: 16px 14px 44px;
     }
 
     .app {
@@ -47,6 +48,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding: 4px 2px;
     }
 
@@ -61,13 +63,18 @@
       color: var(--warm);
     }
 
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
     .project-select-row {
       display: flex;
       gap: 8px;
       align-items: center;
     }
 
-    select, input[type="text"], input[type="number"] {
+    select, input[type="text"] {
       font-family: inherit;
       font-size: 0.95rem;
       padding: 10px 12px;
@@ -80,6 +87,7 @@
     select {
       flex: 1;
       font-weight: 600;
+      min-width: 0;
     }
 
     .icon-btn {
@@ -88,9 +96,10 @@
       color: var(--text);
       border-radius: 12px;
       padding: 10px 13px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .icon-btn:active {
@@ -107,7 +116,7 @@
 
     .counter-display {
       text-align: center;
-      padding: 10px 0 18px;
+      padding: 8px 0 16px;
     }
 
     .project-label {
@@ -126,6 +135,7 @@
       letter-spacing: -0.04em;
       color: var(--text);
       margin: 8px 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .row-unit {
@@ -138,7 +148,7 @@
       display: grid;
       grid-template-columns: 1fr 2fr;
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .btn {
@@ -182,13 +192,13 @@
 
     .btn-small {
       flex: 1;
-      padding: 9px 10px;
+      padding: 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--muted);
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -211,7 +221,6 @@
       font-size: 1.65rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
     }
 
     .timer-btns {
@@ -230,6 +239,11 @@
 
     .btn-timer.start {
       background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-timer.active {
+      background: var(--warm);
       color: #fff;
     }
 
@@ -258,6 +272,7 @@
 
     .critter-info {
       flex: 1;
+      min-width: 0;
     }
 
     .critter-title {
@@ -288,15 +303,29 @@
       transition: width 0.25s ease;
     }
 
+    .lock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lock-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 26, 20, 0.45);
+      background: rgba(20, 26, 20, 0.5);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 20;
+      z-index: 30;
     }
 
     .modal-backdrop.open {
@@ -305,7 +334,9 @@
 
     .modal {
       width: 100%;
-      max-width: 360px;
+      max-width: 390px;
+      max-height: 82vh;
+      overflow-y: auto;
       background: var(--surface);
       border-radius: var(--radius);
       padding: 20px;
@@ -325,18 +356,78 @@
       gap: 8px;
       margin-top: 4px;
     }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .library-item {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .library-item.locked {
+      opacity: 0.55;
+    }
+
+    .library-emoji {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .library-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .library-req {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
       <div class="brand">Stitch <span>&amp;</span> Sprout</div>
-      <button class="icon-btn" id="newProjectBtn" type="button">+ Project</button>
+      <div class="header-actions">
+        <button class="icon-btn" id="libraryBtn" type="button">Animals</button>
+        <button class="icon-btn" id="newProjectBtn" type="button">+ Project</button>
+      </div>
     </header>
 
     <div class="project-select-row">
       <select id="projectSelect" aria-label="Select project"></select>
-      <button class="icon-btn" id="deleteProjectBtn" type="button" title="Delete project">🗑</button>
+      <button class="icon-btn" id="deleteProjectBtn" type="button" title="Delete project">Delete</button>
     </div>
 
     <section class="card">
@@ -347,7 +438,7 @@
       </div>
 
       <div class="counter-controls">
-        <button class="btn btn-minus" id="minusBtn" type="button" aria-label="Decrease row">−</button>
+        <button class="btn btn-minus" id="minusBtn" type="button" aria-label="Decrease row">&minus;</button>
         <button class="btn btn-plus" id="plusBtn" type="button" aria-label="Increase row">+</button>
       </div>
 
@@ -359,7 +450,7 @@
 
     <section class="card timer-row">
       <div>
-        <div class="timer-label">Session Timer</div>
+        <div class="timer-label">Session Timer (Optional)</div>
         <div class="timer-value" id="timerDisplay">00:00:00</div>
       </div>
       <div class="timer-btns">
@@ -368,23 +459,31 @@
       </div>
     </section>
 
-    <section class="card critter-card">
-      <div class="critter-icon" id="critterEmoji">🐌</div>
+    <section class="card critter-card" id="currentCritterCard" role="button" tabindex="0">
+      <div class="critter-icon" id="critterEmoji">&#128012;</div>
       <div class="critter-info">
         <div class="critter-title" id="critterName">Sleepy Snail</div>
-        <div class="critter-sub" id="critterStatus">Stitch 10 total rows to wake up your next critter!</div>
+        <div class="critter-sub" id="critterStatus">Stitch 10 total rows to unlock your next animal.</div>
         <div class="progress-bar">
           <div class="progress-fill" id="critterProgress"></div>
         </div>
       </div>
     </section>
+
+    <section class="card lock-row">
+      <div>
+        <div class="timer-label">Lock Screen Controls</div>
+        <div class="lock-hint" id="lockStatusText">Tap Enable to attach Next/Prev media buttons to +1 / -1 rows.</div>
+      </div>
+      <button class="btn-timer start" id="lockToggleBtn" type="button">Enable</button>
+    </section>
   </div>
 
   <!-- New Project Modal -->
-  <div class="modal-backdrop" id="newProjectModal">
+  <div class="modal-backdrop" id="newProjectModal" aria-hidden="true">
     <div class="modal">
       <h2>New Project</h2>
-      <input type="text" id="newProjectInput" placeholder="e.g., Cozy Scarf" />
+      <input type="text" id="newProjectInput" placeholder="e.g., Cozy Scarf" maxlength="60" />
       <div class="modal-actions">
         <button class="icon-btn" id="cancelNewProjectBtn" type="button">Cancel</button>
         <button class="btn-timer start" id="confirmNewProjectBtn" type="button">Create</button>
@@ -392,173 +491,402 @@
     </div>
   </div>
 
+  <!-- Animal Library Modal -->
+  <div class="modal-backdrop" id="libraryModal" aria-hidden="true">
+    <div class="modal">
+      <h2>Animal Library</h2>
+      <div class="lock-hint" id="librarySummary"></div>
+      <div class="library-grid" id="libraryGrid"></div>
+      <div class="modal-actions">
+        <button class="btn-timer start" id="closeLibraryBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const STORAGE_KEY = "stitch_and_sprout_state_v1";
+    (function () {
+      const STORAGE_KEY = "stitch_and_sprout_state_v2";
 
-    const CRITTERS = [
-      { minRows: 0, name: "Sleepy Snail", emoji: "🐌", next: 10 },
-      { minRows: 10, name: "Curious Caterpillar", emoji: "🐛", next: 25 },
-      { minRows: 25, name: "Sprout Frog", emoji: "🐸", next: 50 },
-      { minRows: 50, name: "Garden Bee", emoji: "🐝", next: 100 },
-      { minRows: 100, name: "Cozy Butterfly", emoji: "🦋", next: null }
-    ];
+      const ANIMALS = [
+        { minRows: 0, name: "Sleepy Snail", emoji: "\uD83D\uDC0C", next: 10 },
+        { minRows: 10, name: "Curious Caterpillar", emoji: "\uD83D\uDC1B", next: 25 },
+        { minRows: 25, name: "Sprout Frog", emoji: "\uD83D\uDC38", next: 50 },
+        { minRows: 50, name: "Garden Bee", emoji: "\uD83D\uDC1D", next: 75 },
+        { minRows: 75, name: "Pocket Hedgehog", emoji: "\uD83E\uDD94", next: 100 },
+        { minRows: 100, name: "Cozy Butterfly", emoji: "\uD83E\uDD8B", next: null }
+      ];
 
-    const defaultState = {
-      activeId: "default-knit",
-      projects: [
-        { id: "default-knit", name: "My First Knit", rows: 0, elapsedSeconds: 0 }
-      ]
-    };
-
-    let state = loadState();
-    let timerInterval = null;
-    let isRunning = false;
-
-    const projectSelect = document.getElementById("projectSelect");
-    const activeProjectName = document.getElementById("activeProjectName");
-    const rowCountEl = document.getElementById("rowCount");
-    const timerDisplay = document.getElementById("timerDisplay");
-    const timerToggleBtn = document.getElementById("timerToggleBtn");
-    const critterEmoji = document.getElementById("critterEmoji");
-    const critterName = document.getElementById("critterName");
-    const critterStatus = document.getElementById("critterStatus");
-    const critterProgress = document.getElementById("critterProgress");
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        if (!parsed.projects || !parsed.projects.length) return structuredClone(defaultState);
-        return parsed;
-      } catch {
-        return structuredClone(defaultState);
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
-    }
-
-    function getActiveProject() {
-      return state.projects.find(p => p.id === state.activeId) || state.projects[0];
-    }
-
-    function getTotalRows() {
-      return state.projects.reduce((sum, p) => sum + (p.rows || 0), 0);
-    }
-
-    function formatTime(totalSeconds) {
-      const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
-      const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
-      const secs = String(totalSeconds % 60).padStart(2, "0");
-      return `${hrs}:${mins}:${secs}`;
-    }
-
-    function updateMediaSession(project) {
-      if ("mediaSession" in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: `Row ${project.rows}`,
-          artist: project.name,
-          album: "Stitch & Sprout"
-        });
-      }
-    }
-
-    function render() {
-      const project = getActiveProject();
-      state.activeId = project.id;
-
-      projectSelect.innerHTML = "";
-      state.projects.forEach(p => {
-        const opt = document.createElement("option");
-        opt.value = p.id;
-        opt.textContent = p.name;
-        if (p.id === project.id) opt.selected = true;
-        projectSelect.appendChild(opt);
-      });
-
-      activeProjectName.textContent = project.name;
-      rowCountEl.textContent = project.rows;
-      timerDisplay.textContent = formatTime(project.elapsedSeconds || 0);
-      timerToggleBtn.textContent = isRunning ? "Pause" : "Start";
-
-      // Critter progression
-      const totalRows = getTotalRows();
-      let current = CRITTERS[0];
-      for (const c of CRITTERS) {
-        if (totalRows >= c.minRows) current = c;
-      }
-      critterEmoji.textContent = current.emoji;
-      critterName.textContent = current.name;
-
-      if (current.next === null) {
-        critterStatus.textContent = `${totalRows} total rows — all critters unlocked!`;
-        critterProgress.style.width = "100%";
-      } else {
-        const remaining = current.next - totalRows;
-        const pct = Math.min(100, Math.round(((totalRows - current.minRows) / (current.next - current.minRows)) * 100));
-        critterStatus.textContent = `${remaining} more row${remaining === 1 ? "" : "s"} to unlock the next critter`;
-        critterProgress.style.width = `${Math.max(4, pct)}%`;
+      function makeDefaultState() {
+        return {
+          activeId: "default-knit",
+          projects: [
+            { id: "default-knit", name: "My First Knit", rows: 0, elapsedSeconds: 0 }
+          ]
+        };
       }
 
-      updateMediaSession(project);
-    }
-
-    function changeRow(delta) {
-      const project = getActiveProject();
-      project.rows = Math.max(0, (project.rows || 0) + delta);
-      saveState();
-      render();
-    }
-
-    function toggleTimer() {
-      if (isRunning) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        isRunning = false;
-      } else {
-        isRunning = true;
-        timerInterval = setInterval(() => {
-          const project = getActiveProject();
-          project.elapsedSeconds = (project.elapsedSeconds || 0) + 1;
-          saveState();
-          timerDisplay.textContent = formatTime(project.elapsedSeconds);
-        }, 1000);
+      function safeReadStorage() {
+        try {
+          return window.localStorage.getItem(STORAGE_KEY);
+        } catch (err) {
+          return null;
+        }
       }
-      render();
-    }
 
-    document.getElementById("plusBtn").addEventListener("click", () => changeRow(1));
-    document.getElementById("minusBtn").addEventListener("click", () => changeRow(-1));
+      function safeWriteStorage(value) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, value);
+        } catch (err) {
+          // Ignore storage quota/private-mode errors
+        }
+      }
 
-    document.getElementById("resetRowBtn").addEventListener("click", () => {
-      if (confirm("Reset row count to 0 for this project?")) {
-        getActiveProject().rows = 0;
-        saveState();
+      function loadState() {
+        const raw = safeReadStorage();
+        if (!raw) return makeDefaultState();
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.projects) || parsed.projects.length === 0) {
+            return makeDefaultState();
+          }
+          parsed.projects = parsed.projects.map(function (p, idx) {
+            return {
+              id: String(p && p.id ? p.id : "proj-" + idx),
+              name: String(p && p.name ? p.name : "Untitled Project"),
+              rows: Math.max(0, Number(p && p.rows) || 0),
+              elapsedSeconds: Math.max(0, Number(p && p.elapsedSeconds) || 0)
+            };
+          });
+          return parsed;
+        } catch (err) {
+          return makeDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let timerInterval = null;
+      let isRunning = false;
+      let lockSessionActive = false;
+      let audioCtx = null;
+      let keepAliveGain = null;
+      let toastTimer = null;
+
+      const projectSelect = document.getElementById("projectSelect");
+      const activeProjectName = document.getElementById("activeProjectName");
+      const rowCountEl = document.getElementById("rowCount");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerToggleBtn = document.getElementById("timerToggleBtn");
+      const critterEmoji = document.getElementById("critterEmoji");
+      const critterName = document.getElementById("critterName");
+      const critterStatus = document.getElementById("critterStatus");
+      const critterProgress = document.getElementById("critterProgress");
+      const lockToggleBtn = document.getElementById("lockToggleBtn");
+      const lockStatusText = document.getElementById("lockStatusText");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 1800);
+      }
+
+      function saveState() {
+        safeWriteStorage(JSON.stringify(state));
+      }
+
+      function getActiveProject() {
+        for (let i = 0; i < state.projects.length; i++) {
+          if (state.projects[i].id === state.activeId) return state.projects[i];
+        }
+        return state.projects[0];
+      }
+
+      function getTotalRows() {
+        return state.projects.reduce(function (sum, p) {
+          return sum + (Number(p.rows) || 0);
+        }, 0);
+      }
+
+      function getCurrentAnimal(totalRows) {
+        let current = ANIMALS[0];
+        for (let i = 0; i < ANIMALS.length; i++) {
+          if (totalRows >= ANIMALS[i].minRows) current = ANIMALS[i];
+        }
+        return current;
+      }
+
+      function formatTime(totalSeconds) {
+        const safe = Math.max(0, Number(totalSeconds) || 0);
+        const hrs = String(Math.floor(safe / 3600)).padStart(2, "0");
+        const mins = String(Math.floor((safe % 3600) / 60)).padStart(2, "0");
+        const secs = String(safe % 60).padStart(2, "0");
+        return hrs + ":" + mins + ":" + secs;
+      }
+
+      function updateMediaSession(project) {
+        if (!("mediaSession" in navigator)) return;
+        try {
+          if (typeof MediaMetadata !== "undefined") {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: "Row " + project.rows + " \u2022 " + project.name,
+              artist: lockSessionActive ? "Next = +1 Row, Prev = -1 Row" : "Stitch & Sprout",
+              album: "Stitch & Sprout"
+            });
+          }
+          navigator.mediaSession.playbackState = lockSessionActive ? "playing" : "none";
+          navigator.mediaSession.setActionHandler("nexttrack", function () {
+            changeRow(1);
+            showToast("Row " + getActiveProject().rows);
+          });
+          navigator.mediaSession.setActionHandler("previoustrack", function () {
+            changeRow(-1);
+            showToast("Row " + getActiveProject().rows);
+          });
+          navigator.mediaSession.setActionHandler("play", function () {
+            if (!lockSessionActive) enableLockSession();
+            if (!isRunning) toggleTimer();
+          });
+          navigator.mediaSession.setActionHandler("pause", function () {
+            if (isRunning) toggleTimer();
+          });
+        } catch (err) {
+          // Ignore unsupported lock-screen APIs
+        }
+      }
+
+      function enableLockSession() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            if (!audioCtx) audioCtx = new AudioContextClass();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            if (!keepAliveGain) {
+              const osc = audioCtx.createOscillator();
+              keepAliveGain = audioCtx.createGain();
+              keepAliveGain.gain.value = 0.00001;
+              osc.connect(keepAliveGain);
+              keepAliveGain.connect(audioCtx.destination);
+              osc.start();
+            }
+          }
+          lockSessionActive = true;
+          showToast("Lock screen controls enabled");
+        } catch (err) {
+          lockSessionActive = true;
+          showToast("Media session updated");
+        }
         render();
       }
-    });
 
-    document.getElementById("setRowBtn").addEventListener("click", () => {
-      const project = getActiveProject();
-      const input = prompt("Enter row number:", String(project.rows));
-      if (input !== null) {
+      function disableLockSession() {
+        lockSessionActive = false;
+        if (audioCtx && audioCtx.state === "running" && typeof audioCtx.suspend === "function") {
+          audioCtx.suspend().catch(function () {});
+        }
+        showToast("Lock screen controls paused");
+        render();
+      }
+
+      function render() {
+        const project = getActiveProject();
+        state.activeId = project.id;
+
+        projectSelect.innerHTML = "";
+        state.projects.forEach(function (p) {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.name;
+          if (p.id === project.id) opt.selected = true;
+          projectSelect.appendChild(opt);
+        });
+
+        activeProjectName.textContent = project.name;
+        rowCountEl.textContent = Number(project.rows) || 0;
+        timerDisplay.textContent = formatTime(project.elapsedSeconds);
+
+        timerToggleBtn.textContent = isRunning ? "Pause" : "Start";
+        timerToggleBtn.className = isRunning ? "btn-timer active" : "btn-timer start";
+
+        const totalRows = getTotalRows();
+        const current = getCurrentAnimal(totalRows);
+        critterEmoji.textContent = current.emoji;
+        critterName.textContent = current.name;
+
+        if (current.next === null) {
+          critterStatus.textContent = totalRows + " total rows \u2014 all animals unlocked!";
+          critterProgress.style.width = "100%";
+        } else {
+          const remaining = current.next - totalRows;
+          const span = Math.max(1, current.next - current.minRows);
+          const pct = Math.min(100, Math.round(((totalRows - current.minRows) / span) * 100));
+          critterStatus.textContent = remaining + " more row" + (remaining === 1 ? "" : "s") + " to unlock next animal";
+          critterProgress.style.width = Math.max(4, pct) + "%";
+        }
+
+        if (lockSessionActive) {
+          lockToggleBtn.textContent = "Disable";
+          lockToggleBtn.className = "btn-timer reset";
+          lockStatusText.textContent = "Active: use lock-screen Next (+1) and Previous (-1) controls.";
+        } else {
+          lockToggleBtn.textContent = "Enable";
+          lockToggleBtn.className = "btn-timer start";
+          lockStatusText.textContent = "Tap Enable to attach Next/Prev media buttons to +1 / -1 rows.";
+        }
+
+        updateMediaSession(project);
+      }
+
+      function changeRow(delta) {
+        const project = getActiveProject();
+        const previousAnimal = getCurrentAnimal(getTotalRows());
+        project.rows = Math.max(0, (Number(project.rows) || 0) + delta);
+        saveState();
+        const nextAnimal = getCurrentAnimal(getTotalRows());
+        render();
+        if (delta > 0 && nextAnimal.name !== previousAnimal.name) {
+          showToast("Unlocked " + nextAnimal.emoji + " " + nextAnimal.name + "!");
+        }
+      }
+
+      function toggleTimer() {
+        if (isRunning) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          isRunning = false;
+        } else {
+          isRunning = true;
+          timerInterval = setInterval(function () {
+            const project = getActiveProject();
+            project.elapsedSeconds = (Number(project.elapsedSeconds) || 0) + 1;
+            saveState();
+            timerDisplay.textContent = formatTime(project.elapsedSeconds);
+          }, 1000);
+        }
+        render();
+      }
+
+      function openLibraryModal() {
+        const totalRows = getTotalRows();
+        const unlockedCount = ANIMALS.filter(function (a) { return totalRows >= a.minRows; }).length;
+        document.getElementById("librarySummary").textContent =
+          "Unlocked " + unlockedCount + " of " + ANIMALS.length + " animals (" + totalRows + " total rows).";
+
+        const grid = document.getElementById("libraryGrid");
+        grid.innerHTML = "";
+        ANIMALS.forEach(function (animal) {
+          const unlocked = totalRows >= animal.minRows;
+          const item = document.createElement("div");
+          item.className = unlocked ? "library-item" : "library-item locked";
+          item.innerHTML =
+            '<div class="library-emoji">' + (unlocked ? animal.emoji : "\uD83D\uDD12") + "</div>" +
+            '<div class="library-name">' + animal.name + "</div>" +
+            '<div class="library-req">' + (animal.minRows === 0 ? "Starter" : animal.minRows + " total rows") + "</div>";
+          grid.appendChild(item);
+        });
+
+        document.getElementById("libraryModal").classList.add("open");
+      }
+
+      document.getElementById("plusBtn").addEventListener("click", function () { changeRow(1); });
+      document.getElementById("minusBtn").addEventListener("click", function () { changeRow(-1); });
+
+      document.getElementById("resetRowBtn").addEventListener("click", function () {
+        if (window.confirm("Reset row count to 0 for this project?")) {
+          getActiveProject().rows = 0;
+          saveState();
+          render();
+        }
+      });
+
+      document.getElementById("setRowBtn").addEventListener("click", function () {
+        const project = getActiveProject();
+        const input = window.prompt("Enter row number:", String(project.rows));
+        if (input === null) return;
         const val = parseInt(input, 10);
         if (!Number.isNaN(val) && val >= 0) {
           project.rows = val;
           saveState();
           render();
         }
-      }
-    });
+      });
 
-    timerToggleBtn.addEventListener("click", toggleTimer);
+      timerToggleBtn.addEventListener("click", toggleTimer);
 
-    document.getElementById("timerResetBtn").addEventListener("click", () => {
-      if (isRunning) toggleTimer();
-      getActiveProject().elapsedSeconds = 0;
-      saveState();
-      render
+      document.getElementById("timerResetBtn").addEventListener("click", function () {
+        if (isRunning) toggleTimer();
+        getActiveProject().elapsedSeconds = 0;
+        saveState();
+        render();
+      });
+
+      projectSelect.addEventListener("change", function (e) {
+        if (isRunning) toggleTimer();
+        state.activeId = e.target.value;
+        saveState();
+        render();
+      });
+
+      document.getElementById("deleteProjectBtn").addEventListener("click", function () {
+        if (state.projects.length <= 1) {
+          window.alert("You need at least one project.");
+          return;
+        }
+        const project = getActiveProject();
+        if (window.confirm('Delete "' + project.name + '"?')) {
+          if (isRunning) toggleTimer();
+          state.projects = state.projects.filter(function (p) { return p.id !== project.id; });
+          state.activeId = state.projects[0].id;
+          saveState();
+          render();
+        }
+      });
+
+      lockToggleBtn.addEventListener("click", function () {
+        if (lockSessionActive) {
+          disableLockSession();
+        } else {
+          enableLockSession();
+        }
+      });
+
+      document.getElementById("libraryBtn").addEventListener("click", openLibraryModal);
+      document.getElementById("currentCritterCard").addEventListener("click", openLibraryModal);
+      document.getElementById("closeLibraryBtn").addEventListener("click", function () {
+        document.getElementById("libraryModal").classList.remove("open");
+      });
+
+      const newProjectModal = document.getElementById("newProjectModal");
+      const newProjectInput = document.getElementById("newProjectInput");
+
+      document.getElementById("newProjectBtn").addEventListener("click", function () {
+        newProjectInput.value = "";
+        newProjectModal.classList.add("open");
+        setTimeout(function () { newProjectInput.focus(); }, 50);
+      });
+
+      document.getElementById("cancelNewProjectBtn").addEventListener("click", function () {
+        newProjectModal.classList.remove("open");
+      });
+
+      document.getElementById("confirmNewProjectBtn").addEventListener("click", function () {
+        const name = newProjectInput.value.trim();
+        if (!name) return;
+        if (isRunning) toggleTimer();
+        const id = "proj-" + Date.now();
+        state.projects.push({ id: id, name: name, rows: 0, elapsedSeconds: 0 });
+        state.activeId = id;
+        saveState();
+        newProjectModal.classList.remove("open");
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
